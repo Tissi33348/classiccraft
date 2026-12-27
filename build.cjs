@@ -14,6 +14,22 @@ fs.mkdirSync(path.join(out,'downloads'),{recursive:true});
 const copy=(name)=>fs.cpSync(path.join(base,name),path.join(out,name),{recursive:true});
 for(const name of ['index.html','guide.html','multiplayer.html','style.css','app.js','assets','robots.txt','sitemap.xml','downloads/SHA256SUMS.txt','downloads/ClassicCraft-'+version+'-guide.md','downloads/联机手册.md'])copy(name);
 for(const name of fs.readdirSync(base))if(/^[a-f0-9]{32}\.txt$/.test(name))copy(name);
+// Changes to critical assets must get fresh URLs even on a previously cached page.
+const fingerprint=new Map();
+for(const name of ['app.js','style.css','assets/dusk-sm.webp']){
+  const blob=fs.readFileSync(path.join(base,name));
+  const hash=crypto.createHash('sha256').update(blob).digest('hex').slice(0,12);
+  const versioned=name.replace(/(\.[^.]+)$/,'.'+hash+'$1');
+  fs.writeFileSync(path.join(out,versioned),blob);
+  fingerprint.set(name,versioned);
+}
+for(const page of ['index.html','guide.html','multiplayer.html']){
+  const file=path.join(out,page);
+  let html=fs.readFileSync(file,'utf8');
+  for(const [name,versioned] of fingerprint)html=html.replaceAll(name,versioned);
+  fs.writeFileSync(file,html);
+}
+fs.copyFileSync(path.join(base,'assets','icon.ico'),path.join(out,'favicon.ico'));
 const dest=path.join(out,'downloads',exe);
 if(fs.existsSync(path.join(base,'downloads',exe)))copy('downloads/'+exe);
 else execFileSync('curl',['-fsSL','--retry','3','--connect-timeout','15','--max-time','300','--output',dest,link],{stdio:'inherit'});

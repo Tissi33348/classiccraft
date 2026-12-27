@@ -1,6 +1,6 @@
-# ClassicCraft
+# ClassicCraft 启动器
 
-[下载 Windows 版](https://github.com/Tissi33348/classiccraft/releases/download/v0.3.15/ClassicCraft-0.3.15-Setup.exe) · [使用指南](downloads/ClassicCraft-0.3.15-guide.md) · [联机手册](https://github.com/Tissi33348/classiccraft/releases/download/v0.3.15/ClassicCraft-Multiplayer.html)
+[ClassicCraft 启动器官网](https://classiccraft.onrender.com/) · [下载 Windows 版](https://classiccraft.onrender.com/#download) · [使用指南](https://classiccraft.onrender.com/guide.html) · [联机手册](https://classiccraft.onrender.com/multiplayer.html) · [GitHub 备用下载](https://github.com/Tissi33348/classiccraft/releases/download/v0.3.15/ClassicCraft-0.3.15-Setup.exe)
 
 ClassicCraft 是一款面向 Windows 10 / 11 x64 的独立 Minecraft Java 版启动器。你可以分开管理不同世界的模组和存档，查看 Java 推荐，检查模组冲突，或通过 P2P 邀请好友加入。
 

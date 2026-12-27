@@ -59,7 +59,9 @@
     icon(music,playing?'sound':'mute');
   }
   audio.onplay=audio.onpause=audioState;
-  music.onclick=()=>audio.paused?audio.play().catch(()=>inform('配乐暂时无法播放，请重试。')):audio.pause();
+  music.onclick=()=>audio.paused?audio.play().catch(error=>{
+    if(error.name!=='AbortError')inform('配乐暂时无法播放，请重试。');
+  }):audio.pause();
   let resumeAudio=false;
   $('#watch').onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!film.showModal)return;
