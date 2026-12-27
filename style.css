@@ -101,6 +101,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .choose:focus-with
 .section-head, .file-row, .file-actions, .file-meta, .hash-row, .verify-actions, .footer-line, .viewer-bar, .gallery-base, figcaption, .fig-controls, .help-links, .gallery-base button, .hash-row button, .text-link { display: flex; align-items: center; gap: 12px }
 .section-head, .file-row, .hash-row, .footer-line, .viewer-bar, .gallery-base, figcaption { justify-content: space-between }
 .section-head { align-items: end; margin-bottom: 44px }
+.section-head .text-link { flex-shrink: 0 }
+.feature-intro { margin-top: 15px; max-width: 42em; line-height: 1.85; color: #c4cbca; text-wrap: pretty }
 .text-link, .faq-list a, .viewer p a { color: var(--gold); font-size: 15px; font-weight: 600 }
 .text-link { display: inline-flex; gap: 8px; line-height: 1.6; padding-block: 5px }
 .text-link .icon { height: 16px; width: 16px }
@@ -269,6 +271,7 @@ summary small { font-size: 13px; color: var(--muted); font-weight: 450 }
   .section { padding: 59px 0 }
   .eyebrow { font-size: 13px; margin-bottom: 12px }
   .section-head { display: block; margin-bottom: 24px }
+  .feature-intro { font-size: 15px; margin-top: 12px }
   .section-head .text-link { margin-top: 9px; font-size: 14px }
   .feat { justify-content: center; padding: 10px 7px; gap: 6px; width: calc((100% - 16px)/3) }
   .feat .icon { width: 16px; height: 16px }
