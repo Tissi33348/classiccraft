@@ -23,10 +23,35 @@ for(const name of ['app.js','style.css','assets/dusk-sm.webp']){
   fs.writeFileSync(path.join(out,versioned),blob);
   fingerprint.set(name,versioned);
 }
+const sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');
+const pageDates=new Map(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g),m=>[m[1],m[2]]));
 for(const page of ['index.html','guide.html','multiplayer.html']){
   const file=path.join(out,page);
   let html=fs.readFileSync(file,'utf8');
   for(const [name,versioned] of fingerprint)html=html.replaceAll(name,versioned);
+  const url=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const when=pageDates.get(url);
+  const name=html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if(!when || !name || !description || url!=='https://classiccraft.onrender.com/'+(page==='index.html'?'':page)){
+    throw Error('Check canonical, title, description and sitemap dates for '+page);
+  }
+  const tags=['<meta name="dateUpdate" content="'+when+'">'];
+  if(page!=='index.html'){
+    const info={
+      '@context':'https://schema.org','@type':'WebPage','@id':url+'#page',
+      name,url,description,dateModified:when,inLanguage:'zh-CN',
+      isPartOf:{'@id':'https://classiccraft.onrender.com/#site'},
+      about:{'@id':'https://classiccraft.onrender.com/#app'}
+    };
+    tags.push('<script type="application/ld+json">'+JSON.stringify(info).replaceAll('<','\\u003c')+'</script>');
+    tags.push('<meta property="og:title" content="'+name+'">',
+      '<meta property="og:description" content="'+description+'">',
+      '<meta property="og:url" content="'+url+'">',
+      '<meta property="og:type" content="article">',
+      '<meta property="og:image" content="https://classiccraft.onrender.com/assets/share.jpg">');
+  }
+  html=html.replace('</head>',()=>tags.join('\n')+'\n</head>');
   fs.writeFileSync(file,html);
 }
 fs.copyFileSync(path.join(base,'assets','icon.ico'),path.join(out,'favicon.ico'));
