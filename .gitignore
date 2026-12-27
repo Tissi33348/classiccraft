@@ -1,0 +1,9 @@
+/downloads/*.exe
+/downloads/*.blockmap
+/downloads/*.zip
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
