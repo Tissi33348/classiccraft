@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassicCraft 启动器使用指南 · 安装、模组与联机</title>
+<meta name="description" content="ClassicCraft 启动器 0.3.15 使用说明。从 Windows 安装和配置账号开始，学习创建 Minecraft Java 版实例、管理模组、选择 Java、备份存档和邀请好友。">
+<link rel="canonical" href="https://classiccraft.onrender.com/guide.html">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body class="docs">
+<header class="doc-header"><div class="shell"><a href="index.html" class="brand"><img src="assets/icon.svg" width="32" height="32" alt="">ClassicCraft</a><a class="back" href="index.html#download">返回下载页 ↗</a></div></header>
+<main class="shell doc-shell"><aside><span class="eyebrow"><i class="spark"></i>使用指南</span><nav aria-label="章节目录"><a href="#start">第一次打开</a><a href="#accounts">账号和接入配置</a><a href="#mods">插件和资源</a><a href="#diagnosis">崩溃诊断与智能 Java</a><a href="#multiplayer">联机</a><a href="#backups">备份与恢复</a><a href="#troubleshooting">排查启动问题</a><a href="#resources">接入资料</a></nav><a class="doc-lan" href="multiplayer.html">打开联机图解 ↗</a></aside>
+<article><h1>ClassicCraft 启动器使用指南</h1><div class="doc-intro">Windows x64　/　0.3.15</div>
+
+<p>适用于 Windows 10/11 x64。版本号显示在启动器左下角。主页采用原创溪谷木屋背景，左侧是功能导航，右下角可以切换实例或启动游戏。</p>
+<h2 id="start">第一次打开</h2>
+<ol>
+<li>在新电脑上运行 <code>ClassicCraft-0.3.15-Setup.exe</code>。安装时请保持网络连接，启动器会下载并检查 Azul Zulu JDK 27。若选择「稍后继续」或网络中断，下次打开会重试。安装包未做商业代码签名，系统可能提示未知发布者。</li>
+<li>进入「账号管理」。本地游玩可选「离线模式」，名称使用 3 至 16 位英文字母、数字或下划线。如果已有角色，点击「使用此账号」。</li>
+<li>进入「下载游戏」，选择正式版、快照、预发布、愚人节、实验版、旧快照、Beta 或 Alpha，也可以直接搜索版本号。</li>
+<li>点击目标版本，填写实例名称并选择加载器。新手可直接安装原版。想用 Fabric 模组时，选 Fabric 后勾选需要的 Fabric API 版本。点击「开始安装」后可在「下载任务」中查看进度。</li>
+<li>返回主页，在右下角切换到刚装好的实例，点击「启动游戏」。首次运行旧版时下载较早的 Java 属于正常现象。</li>
+</ol>
+<p>同一个版本可以独立创建多个实例。每个实例的模组、配置和世界互相分开。多个实例可能共用已校验的游戏依赖和资源，直接修改 libraries 或 assets 目录可能影响其他实例。遇到文件损坏请先使用「修复实例」。</p>
+<h2 id="accounts">账号和接入配置</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>操作</th>
+<th>需要准备</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>离线游玩</td>
+<td>账号管理 → 离线模式</td>
+<td>本地昵称。联机时建议每位玩家使用不同名称</td>
+</tr>
+<tr>
+<td>微软正版</td>
+<td>启动器设置 → 账号与联机 → 应用 Client ID</td>
+<td>支持个人微软账号和设备代码流程、已获 Minecraft 服务访问权限的应用，以及具有 Java 版授权的账号</td>
+</tr>
+<tr>
+<td>LittleSkin</td>
+<td>账号管理 → LittleSkin</td>
+<td>可用的账号与游戏角色。多角色账号登录后选择其中一个</td>
+</tr>
+<tr>
+<td>CurseForge</td>
+<td>启动器设置 → 下载来源 → API Key</td>
+<td>自己申请的密钥。作者关闭第三方分发时，请前往原项目页面获取文件</td>
+</tr>
+<tr>
+<td>自建中继</td>
+<td>启动器设置 → 账号与联机</td>
+<td>双方填写同一可信 WSS 服务地址，只有创建房间的一方需要配置房主密钥</td>
+</tr>
+</tbody></table></div>
+<p>微软登录会显示短时设备代码。请在微软官方页面输入，勿将该代码发送给他人。LittleSkin 密码只用于提交登录请求。保存的账号令牌、CurseForge 密钥和中继密钥通过 Electron 的 Windows 安全存储加密。程序未附带通用密钥或公共中继。</p>
+<p>离线身份不能获得正版授权，也不能加入要求在线验证的服务器。离线启动后，Realms 等联网服务可能在游戏日志中报告 401。如果游戏已进入主界面，可继续使用本地模式。</p>
+<h2 id="mods">插件和资源</h2>
+<ul>
+<li>「下载游戏」内选择一个主加载器。NeoForge、Forge、Fabric、Quilt 彼此独立。OptiFine 可独立安装，或按界面提示匹配 Forge 对应版本。列表空白时可刷新或切换游戏版本。</li>
+<li>Quilt 可选 QSL / QFAPI 或该版本兼容的 Fabric API，避免重复提供同一组 API。</li>
+<li>「资源中心」默认使用 Modrinth。选好模组、整合包、资源包或光影，再选择文件版本。模组需要匹配实例加载器。光影包还要在游戏内启用兼容渲染组件，例如 Iris 或 OptiFine。</li>
+<li>「模组」和「整合包」可按 Forge、NeoForge、Fabric、Quilt 筛选。卡片列出项目支持的加载器，选择具体文件后查看该文件的要求。选择与实例不一致的加载器会解除实例筛选，可先看要求再安装游戏。</li>
+<li>在「资源中心 → 模组」打开一个项目，点击「全部模组版本」。每行列出文件发布日期、正式版或测试版、发布者标明的所有 Minecraft 版本、加载器和适配的本机实例。可按文件名、游戏版本、加载器、实例和正式版组合筛选。按 Esc 可回到详情。</li>
+<li>点击对应实例后会重新检查该文件的前置，确认后才会安装。没有合适的实例时可点「查看前置」只读预览。版本和加载器吻合并不保证与已装的其他模组都兼容。CurseForge 需要填写个人 API Key。读取中断时可保留已显示的文件并点「继续读取」。</li>
+<li>「前置模组」和「包含组件」在当前页的最新匹配文件中按名称筛选。翻页保留选择，数量按页更新。信息不全的项目可以打开详情核对，切换文件后以该文件的要求为准。</li>
+<li>同一文件支持多个加载器时，优先按安装目标判断。仅 Fabric 自动补齐声明为必需的 Fabric API。Forge、NeoForge、Quilt 会跳过它，QSL / QFAPI 和 Forgified Fabric API 按各自项目声明处理。未选实例时按加载器筛选项和文件判断。整合包明确包含的文件仍按清单保留。</li>
+<li>选择具体模组文件后核对「必需前置模组」。点「一键下载前置模组」仅补齐所选实例缺失的必需项。点「安装模组及前置」一起安装。可选、已包含、不兼容项目分组展示，均不会当作必需项安装。已停用或指定版本冲突时请手动检查。作者未声明的依赖可能无法提前识别。</li>
+<li>当前文件锁定了不兼容的前置版本时，查看目标版本差异，点「检查其他正式版」切换主模组文件并重新核对。这个按钮不下载文件，也不会改动已装模组。</li>
+<li>选择整合包文件后可点「下载并查看清单」，先缓存压缩包并查看游戏版本、精确加载器版本和可搜索的组件清单。此步骤不会创建游戏实例。确认后点「安装整合包及前置」。</li>
+<li>整合包支持 Modrinth 的 <code>.mrpack</code> 以及含 <code>manifest.json</code> 的 CurseForge ZIP。会建立独立实例。只导入可信项目，模组和脚本会在游戏运行时执行。</li>
+<li>「实例管理 → 管理 → 模组」可导入本地 JAR、停用或重新启用。停用会添加 <code>.disabled</code> 文件后缀，原文件保留。</li>
+</ul>
+<h2 id="diagnosis">崩溃诊断与智能 Java</h2>
+<ul>
+<li>启动前会核对启用模组声明的明确冲突与重复 ID。可直接选择停用其中一款，或点击「仍然启动」交给加载器继续判断。不会自动删除模组。</li>
+<li>游戏异常退出时，查看自动分析面板，或点击主页右上角的「崩溃诊断」。面板会区分日志指出的问题、本地模组检查和推测。点「查看判断依据」可核对原文。诊断在本机完成。</li>
+<li>对有下载记录、哈希仍匹配的模组，诊断发现缺少依赖时可点「一键补齐必需前置」。点击后才查询原平台。该功能补齐发布者声明的必需项，撤销时只停用这次新增的文件。无法确认来源的本地 JAR 请用「查找」核对。</li>
+<li>如果两款模组冲突，先备份重要存档，在面板中选择要停用的一款，再点「启动验证」。停用保留原文件。更改不合适时点「撤销修复」。文件校验补齐缺失依赖不属于可撤销的设置更改。</li>
+<li>「实例管理 → Java 总览」批量检查全部已就绪实例。可搜索、筛选待下载与需检查的项目，点击详情查看冲突的模组。相同的 Java 只列一次安装入口。支持 Zulu 8、11、16、17、21、25、27。</li>
+<li>在主页「智能 Java」中查看实例推荐，或进入实例管理。智能匹配会检查游戏清单、加载器和启用的模组。抽样字节码属于提示，未知项仍需试运行。可指定本实例跟随全局、智能匹配或固定版本，默认安装的 Zulu 27 与游戏实际使用的 Java 可以不同。</li>
+<li>「下载任务」支持暂停可恢复的任务。重开启动器后点击继续，已验证的文件会被复用。校验游戏文件时可查看损坏或缺失清单，再决定是否补齐。</li>
+</ul>
+<h2 id="multiplayer">联机</h2>
+<p>默认使用「多人联机 → P2P 直连」。房主开放局域网，核对端口并发送邀请码。好友生成回执发回，房主确认后好友点「启动并加入」。连接期间两边保持启动器运行。详见<a href="multiplayer.html">联机手册</a>，启动器内也能直接打开。</p>
+<h2 id="backups">备份与恢复</h2>
+<ul>
+<li>使用「启动器设置 → 打开数据目录」定位文件。默认目录为 <code>%APPDATA%\ClassicCraft\data</code>。<code>instances</code> 保存游戏实例，<code>backups</code> 保存世界备份，<code>runtimes</code> 保存私有 Java。不要把 <code>vault.json</code> 发给别人。</li>
+<li>旧版 ClassicCraft 实例可通过「实例管理 → 导入已有实例」复制。选择包含 <code>instances.json</code> 的数据目录或其上一级，确认来源可信。请先退出要复制的那个游戏实例，原文件会保留。</li>
+<li>在「管理 → 存档与备份」中备份世界。恢复时会创建新的存档目录，保留现有世界。早期客户端如自行采用不同目录，请另行备份实例内的 <code>legacy-data</code>。</li>
+<li>批量下载会跳过已就绪的原版实例。在「下载游戏」中按分类筛选，点击「选择筛选结果」后检查数量和磁盘余量，再确认批量安装。失败时可在任务列表重试。历史档案可能缺失、失效或只有本机首次下载校验值，无法保证每个归档都能运行。</li>
+</ul>
+<h2 id="troubleshooting">排查启动问题</h2>
+<ol>
+<li>检查「下载任务」中是否有未完成或中断的任务，先执行重试。</li>
+<li>对应实例点击「修复实例」。使用自定义 Java 后遇到版本错误时，回到「启动器设置 → 游戏与 Java」选择「自动匹配」，点击「保存设置」。</li>
+<li>检查实例模组是否重复，逐个停用最近添加的模组。必要时备份世界后复制实例排查。</li>
+<li>使用主页右上角日志按钮，或者从实例管理打开游戏日志。分享日志前请再次检查是否包含个人路径、服务器地址或其他隐私信息。</li>
+</ol>
+<h2 id="resources">接入资料</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/entra/identity-platform/v2-oauth2-device-code">Microsoft 设备代码流程</a>　<a href="https://console.curseforge.com/">CurseForge 开发者平台</a>　<a href="https://littleskin.cn/">LittleSkin</a>　<a href="https://www.azul.com/downloads/">Azul Zulu</a>　<a href="https://www.minecraft.net/eula">Minecraft 使用协议</a></p>
+
+<p><a href="index.html#download">← 返回下载页</a></p></article></main></body></html>

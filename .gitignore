@@ -1,6 +1,7 @@
 /downloads/*.exe
 /downloads/*.blockmap
 /downloads/*.zip
+/dist/
 *.log
 .env
 .env.*
