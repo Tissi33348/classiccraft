@@ -91,7 +91,7 @@
       <div class="hero-body shell">
         <div class="hero-copy">
           <a class="release-tag" href="#updates"><span class="spark" aria-hidden="true"></span><span>v0.3.15</span> 新版已发布<svg class="icon"><use href="#i-next"/></svg></a>
-          <h1><img src="assets/wordmark.svg" width="1375" height="214" alt="ClassicCraft 启动器" fetchpriority="high"></h1>
+          <h1><span class="sr-only">ClassicCraft 启动器</span><img src="assets/wordmark.svg" width="1375" height="214" alt="" fetchpriority="high"></h1>
           <p class="hero-kicker">Minecraft Java 版启动器</p>
           <p class="intro">管理版本、模组与存档，<wbr>和朋友一起回到你的世界。</p>
           <div class="hero-actions">
@@ -168,6 +168,11 @@
           </div>
         </div>
         <p class="download-note">安装时请保持联网，启动器会下载并检查 Azul Zulu JDK 27。此安装包未签名，Windows 可能显示「未知发布者」。请核对来源与文件校验值。</p>
+        <div class="share-actions">
+          <button class="text-link" id="copy-link" type="button" hidden><svg class="icon"><use href="#i-copy"/></svg>复制官网链接</button>
+          <a class="text-link" href="assets/classiccraft-poster.jpg" download="ClassicCraft-官网分享图.jpg"><svg class="icon"><use href="#i-download"/></svg>保存分享海报</a>
+        </div>
+        <p id="copy-fallback" hidden><a href="https://classiccraft.onrender.com/">https://classiccraft.onrender.com/</a></p>
         <details class="integrity" id="verify">
           <summary><svg class="icon"><use href="#i-shield"/></svg>校验安装包完整性 <small>SHA-256</small></summary>
           <div class="check-body">

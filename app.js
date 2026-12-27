@@ -108,6 +108,20 @@
   gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1));}});
   select(0);
   const expected=$('#hash').textContent.trim().toLowerCase(),fileInput=$('#file'),verifyResult=$('#verify-result');
+  const copyLink=$('#copy-link');
+  copyLink.hidden=false;
+  copyLink.onclick=async()=>{
+    const address=$('link[rel="canonical"]').href;
+    try {await navigator.clipboard.writeText(address);inform('已复制 ClassicCraft 官网链接。');}
+    catch {
+      const fallback=$('#copy-fallback');
+      fallback.hidden=false;
+      const range=document.createRange();
+      range.selectNodeContents(fallback);
+      const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+      inform('已选中官网地址，请使用系统复制操作。');
+    }
+  };
   function result(value,state='') {verifyResult.dataset.state=state;verifyResult.textContent=value;}
   $('#copy').onclick=async()=>{
     try {await navigator.clipboard.writeText(expected);inform('已复制 SHA-256 校验值。');}

@@ -35,8 +35,15 @@ if(fs.existsSync(path.join(base,'downloads',exe)))copy('downloads/'+exe);
 else execFileSync('curl',['-fsSL','--retry','3','--connect-timeout','15','--max-time','300','--output',dest,link],{stdio:'inherit'});
 const bytes=fs.readFileSync(dest);
 if(crypto.createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('Installer checksum mismatch. Deployment stopped.');
+const pageSource=fs.readFileSync(path.join(out,'index.html'),'utf8');
+const product=JSON.parse(pageSource.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(i=>i['@type']==='SoftwareApplication');
+if(product.softwareVersion!==version||product.fileSize!==bytes.length+' bytes'||!product.downloadUrl.endsWith('/downloads/'+exe)||
+   !pageSource.includes('id="hash">'+sha+'</code>')||!pageSource.includes('href="'+link+'"')||
+   !pageSource.includes('href="downloads/'+exe+'"')||!fs.readFileSync(path.join(base,'app.js'),'utf8').includes('file.size!=='+bytes.length)){
+  throw Error('Download links, version, size, or checksum no longer match the release. Check index.html and app.js.');
+}
 console.log(exe,bytes.length,'bytes, SHA-256 verified.');
-for(const [slug,part] of Object.entries({'download':'#download',downloads:'#download',classiccraft:'',launcher:'',guide:'guide.html',help:'#help',updates:'#updates','classiccraft启动器':'','ClassicCraft启动器':'','下载':'#download'})){
+for(const [slug,part] of Object.entries({'download':'#download',downloads:'#download',classiccraft:'',launcher:'',guide:'guide.html',help:'#help',updates:'#updates','classiccraft启动器':'','ClassicCraft启动器':'','classiccraft 启动器':'','ClassicCraft 启动器':'','classiccraft-启动器':'','classiccraft-launcher':'','下载':'#download'})){
   const folder=path.join(out,slug);
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://classiccraft.onrender.com/'+part.split('#')[0]+'"><meta http-equiv="refresh" content="0;url=../'+part+'"><title>ClassicCraft 启动器</title><a href="../'+part+'">前往 ClassicCraft 启动器网站</a></html>');
