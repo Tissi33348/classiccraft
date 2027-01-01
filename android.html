@@ -14,7 +14,7 @@
 <header class="doc-header"><div class="shell"><a href="./" class="brand"><img src="assets/icon.svg" width="32" height="32" alt="">ClassicCraft</a><a class="back" href="./#download">下载中心 ↗</a></div></header>
 <main class="shell doc-shell">
 <aside><span class="eyebrow"><i class="spark"></i>安卓手机版</span>
-<nav aria-label="章节目录"><a href="#release">版本与进度</a><a href="#start">横屏启动</a><a href="#accounts">账号与下载源</a><a href="#mods">模组与 Java</a><a href="#play">跨端联机</a><a href="#save">存档和备份</a><a href="#source">开源与许可</a></nav>
+<nav aria-label="章节目录"><a href="#release">版本与进度</a><a href="#progress">验证记录</a><a href="#start">横屏启动</a><a href="#accounts">账号与下载源</a><a href="#mods">模组与 Java</a><a href="#play">跨端联机</a><a href="#save">存档和备份</a><a href="#source">开源与许可</a></nav>
 <a class="doc-lan" href="guide.html">切换到 Windows 指南 ↗</a>
 </aside>
 <article>
@@ -26,12 +26,13 @@
 <p>APK 正在进行安装与启动验证，尚未开放下载。Windows 版 0.3.15 可继续使用。</p>
 <a href="./#download">查看 Windows 版下载</a>
 </div>
+<details class="android-toc"><summary>安卓版使用指南目录</summary><nav aria-label="章节目录"><a href="#release">版本与进度</a><a href="#progress">验证记录</a><a href="#start">横屏启动</a><a href="#accounts">账号与下载源</a><a href="#mods">模组与 Java</a><a href="#play">跨端联机</a><a href="#save">存档和备份</a><a href="#source">开源与许可</a></nav><a href="guide.html">查看 Windows 版指南 ↗</a></details>
 <div class="mobile-progress" id="progress">
-<p class="android-date">2027 年 1 月 1 日　·　当前进度</p>
+<p class="android-date">2027 年 1 月 1 日　·　测试记录</p>
 <ul>
-<li>横屏首页、触屏按键、账号和资源中心已接入，正在进行整包验证。</li>
+<li>横屏首页、触屏按键和资源中心正在进行安装验证。模组文件列表新增加载器、正式版和本机实例筛选。</li>
 <li>23 项本地诊断测试通过，包括 Java 选择、冲突识别和模组停用与恢复。</li>
-<li>已验证与 Windows 0.3.15 交换完整邀请和回执的格式。跨设备游戏连接仍在测试。</li>
+<li>已核对与 Windows 0.3.15 的邀请及回执格式。模拟世界的四次本地连接均通过，双向各传输 1,257,561 字节并逐字节核对。跨公网连接仍在测试。</li>
 </ul>
 </div>
 <h2 id="start">横屏启动</h2>
@@ -47,7 +48,12 @@
 <p>账号页提供 <a href="https://manual.littleskin.cn/yggdrasil/client">LittleSkin</a> 外置登录。联机前请确认服务器允许对应的验证方式。任何离线或外置登录都不能代替正版授权。</p>
 <p>Modrinth 无需密钥。使用 CurseForge 前请在「接口」中保存自己的 API Key。仅可下载作者允许分发且来源提供文件的资源。</p>
 <h2 id="mods">模组与 Java</h2>
-<p>从「资源中心」选择模组、整合包、资源包或光影。核对文件的游戏版本和加载器。下载前置时按实际实例选择，Forge、NeoForge 和 Quilt 不应强制安装 Fabric API。</p>
+<ol>
+<li>在「资源中心」选择模组、整合包、资源包或光影。打开项目后选择游戏版本，或点「全部版本」逐个查看文件。</li>
+<li>用加载器筛选 Forge、NeoForge、Fabric 或 Quilt。勾选「适配本机」只看匹配已安装实例的文件。改过实例名也可以直接搜索。</li>
+<li>查看每个文件声明的游戏版本、加载器和前置。选好模组文件后，点「一键安装含前置」并确认目标实例。Forge、NeoForge、Quilt 不会自动安装 Fabric API。</li>
+<li>整合包会创建新实例。安装前核对清单和所需加载器。作者没有标注加载器的文件，请先查阅项目说明。</li>
+</ol>
 <p>「智能 Java」结合游戏版本、模组声明和类文件版本给出建议。「崩溃诊断」在本机分析日志。遇到明确冲突，可以先备份世界，再停用其中一个模组，随后在「停用与恢复」中撤销。</p>
 <h2 id="play">手机和电脑如何联机</h2>
 <ol>

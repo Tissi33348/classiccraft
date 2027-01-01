@@ -387,3 +387,16 @@ summary small { font-size: 13px; color: var(--muted); font-weight: 450 }
  .android-release strong {font-size:17px}
  .android-doc .doc-shell article {font-size:15px}
 }
+.android-doc .android-toc {display:none}
+.android-doc .mobile-progress {scroll-margin-top:20px}
+@media(max-width:800px){
+ .android-doc .doc-shell {padding-top:18px}
+ .android-doc .doc-shell > aside {display:none}
+ .android-doc .android-toc {display:block;margin:0 0 20px;background:none;border:0;border-block:1px solid #27303330;padding:0 0 12px}
+ .android-doc .android-toc:not([open]) {padding:0}
+ .android-doc .android-toc summary {display:list-item;font-size:15px;font-weight:650;padding:14px 0;color:#105955;cursor:pointer}
+ .android-doc .android-toc summary::after {display:none}
+ .android-doc .android-toc nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+ .android-doc .android-toc nav a {font-size:14px;background:#e6ece6;line-height:1.5;padding:11px 8px;text-align:center;text-decoration:none}
+ .android-doc .doc-header .shell {min-height:62px}
+}
