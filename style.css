@@ -400,3 +400,23 @@ summary small { font-size: 13px; color: var(--muted); font-weight: 450 }
  .android-doc .android-toc nav a {font-size:14px;background:#e6ece6;line-height:1.5;padding:11px 8px;text-align:center;text-decoration:none}
  .android-doc .doc-header .shell {min-height:62px}
 }
+
+.android-ready {scroll-margin-top:12px;margin-top:18px}
+.mobile-emblem {display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;color:#182523;background:#ffd278;clip-path:var(--edge)}
+.mobile-emblem .icon {width:29px;height:29px}
+.android-actions {display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center;margin:14px 0 8px}
+.android-doc .android-actions .get-apk {padding:14px 24px;min-height:51px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#115957;color:#fff;box-shadow:inset 0 -4px #0b403e;clip-path:var(--edge);font-weight:700;text-decoration:none;line-height:1.35}
+.android-actions .get-apk:hover {background:#0b4545}
+.android-doc .android-file {margin:12px 0 0;color:#496761;font-family:var(--mono);font-size:13px}
+.android-doc .apk-verify {border:0;border-top:1px solid #123d3d2b;background:none;padding:0;margin:14px 0 0}
+.android-doc .apk-verify summary {display:list-item;cursor:pointer;color:#125d60;padding:12px 0 0;font-weight:650;font-size:14px}
+.android-doc .apk-verify summary::after {display:none}
+.android-doc .apk-verify code {display:block;border:1px solid #d3ddd3;background:#f6faf5;color:#173b36;padding:9px 12px;word-break:break-all;line-height:1.7;font-size:13px;user-select:all}
+.android-doc .apk-verify p {font-size:14px;line-height:1.8;margin:12px 0 5px}
+@media(max-width:565px){
+ .android-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .android-actions a {text-align:center;font-size:14px}
+ .android-doc .android-actions .get-apk {font-size:16px}
+ .android-doc .android-file {font-size:12px;margin-top:7px}
+ .android-doc .android-release {margin:14px 0;padding:16px 14px}
+}

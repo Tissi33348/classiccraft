@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "code": 4000,
+  "tag": "android-v0.4.0",
+  "package": "org.classiccraft.mobile",
+  "published": "2027-01-01",
+  "distribution": "github",
+  "certificateSha256": "65aa9aa9e30f05cc5e45a945c3a9bdbb504bc121b7c607d6fce4a4407af7792b",
+  "apk": {
+    "file": "ClassicCraft-Android-0.4.0.apk",
+    "bytes": 278586946,
+    "sha256": "861f4ad16f8c7a9d0da2d3f2db381c452ed2cc4b3c2ca53611c75ba49ef89988"
+  },
+  "source": {
+    "file": "ClassicCraft-Android-0.4.0-source.zip",
+    "bytes": 360074936,
+    "sha256": "189ca48a3f374150265832c850616df4826ee7466f56e5258c108e1c371287af"
+  }
+}

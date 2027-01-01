@@ -5,12 +5,14 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const base=__dirname, out=path.join(base,'dist');
+const android=require('./android.cjs');
 const source=path.join(base,'downloads','SHA256SUMS.txt');
 const [sha,exe]=fs.readFileSync(source,'utf8').trim().split(/\s+/);
 const version=/^ClassicCraft-(\d+\.\d+\.\d+)-Setup\.exe$/.exec(exe)?.[1];
 if(!version||!/^[0-9a-f]{64}$/.test(sha))throw Error('Invalid release metadata');
 const link='https://github.com/Tissi33348/classiccraft/releases/download/v'+version+'/'+exe;
 fs.mkdirSync(path.join(out,'downloads'),{recursive:true});
+android.stage(out);
 const copy=(name)=>fs.cpSync(path.join(base,name),path.join(out,name),{recursive:true});
 for(const name of ['index.html','guide.html','multiplayer.html','android.html','style.css','app.js','assets','robots.txt','sitemap.xml','downloads/SHA256SUMS.txt','downloads/ClassicCraft-'+version+'-guide.md','downloads/联机手册.md'])copy(name);
 for(const name of fs.readdirSync(base))if(/^[a-f0-9]{32}\.txt$/.test(name))copy(name);
@@ -27,7 +29,7 @@ const sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');
 const pageDates=new Map(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g),m=>[m[1],m[2]]));
 for(const page of ['index.html','guide.html','multiplayer.html','android.html']){
   const file=path.join(out,page);
-  let html=fs.readFileSync(file,'utf8');
+  let html=android.render(fs.readFileSync(file,'utf8'),page);
   for(const [name,versioned] of fingerprint)html=html.replaceAll(name,versioned);
   const url=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const when=pageDates.get(url);
@@ -42,7 +44,7 @@ for(const page of ['index.html','guide.html','multiplayer.html','android.html'])
       '@context':'https://schema.org','@type':'WebPage','@id':url+'#page',
       name,url,description,dateModified:when,inLanguage:'zh-CN',
       isPartOf:{'@id':'https://classiccraft.onrender.com/#site'},
-      about:{'@id':'https://classiccraft.onrender.com/#app'}
+      about:{'@id':page==='android.html'?url+'#app':'https://classiccraft.onrender.com/#app'}
     };
     tags.push('<script type="application/ld+json">'+JSON.stringify(info).replaceAll('<','\\u003c')+'</script>');
     tags.push('<meta property="og:title" content="'+name+'">',
