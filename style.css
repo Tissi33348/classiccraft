@@ -358,3 +358,32 @@ summary small { font-size: 13px; color: var(--muted); font-weight: 450 }
 .docs th, .docs td { border: 1px solid #c9d1c8; padding: 10px 14px; vertical-align: top; text-align: left }
 .docs th { background: #e4ebe2 }
 @media(max-width:800px){.doc-shell{grid-template-columns:minmax(0,1fr);padding-top:28px;gap:28px}.doc-shell aside{position:static}.doc-shell aside nav{display:flex;gap:6px;flex-wrap:wrap;border:none;margin:0}.doc-shell aside nav a{font-size:13px;border:1px solid #2c434532;padding:6px 10px}.doc-shell .doc-lan{margin:5px 0 0}.doc-header .brand{font-size:18px}.doc-header .brand img{width:28px;height:28px}.doc-header .back{font-size:13px}.doc-shell article{font-size:15px}.doc-shell h2{font-size:23px}}
+
+/* ClassicCraft Android */
+.hero-actions .android-entry .icon { width:22px;height:22px }
+.specs #watch { display:inline-flex;align-items:center;gap:5px }
+.specs #watch .icon { width:13px;height:13px }
+.android-coming { display:flex;align-items:center;gap:16px;justify-content:space-between;padding:24px 0;border-bottom:1px solid #f4eed130;margin-bottom:14px }
+.android-coming h3 { display:flex;align-items:center;gap:12px;font-size:19px;margin:0 0 6px }
+.android-coming h3 .icon { color:#e2b15f }
+.android-coming p {font-size:15px;line-height:1.65}
+.android-coming .text-link {white-space:nowrap}
+.android-heading {display:flex;align-items:end;min-height:225px;padding:30px 32px;background:linear-gradient(0deg,#071f27ed 0%,#071f2766 52%,#071f2706),url(assets/day-sm.webp) center 52%/cover;clip-path:var(--edge)}
+.android-doc .android-heading h1 {color:#fff;text-shadow:0 1px 8px #0006}
+.android-doc .android-heading p {color:white;margin:6px 0 0}
+.android-release {padding:22px 26px;background:#e6ece6;border-left:4px solid #287570;margin:23px 0 24px;scroll-margin-top:20px}
+.android-release strong {display:block;font-size:19px;color:#144241}
+.android-doc .android-release p {margin:5px 0 8px}
+.android-date {color:#82602d;font-size:14px;font-weight:bold}
+@media(max-width:720px){
+ .hero-actions {grid-template-columns:1.18fr 1fr}
+ .hero-actions .android-entry .icon {width:18px;height:18px}
+ .android-coming {flex-direction:column;align-items:start;gap:10px}
+ .android-doc .doc-header .back {font-size:13px}
+ .android-heading {min-height:175px;padding:20px 17px}
+ .android-doc .android-heading h1 {font-size:clamp(23px,6.5vw,32px)}
+ .android-doc .android-heading p {font-size:14px}
+ .android-release {padding:18px 16px}
+ .android-release strong {font-size:17px}
+ .android-doc .doc-shell article {font-size:15px}
+}

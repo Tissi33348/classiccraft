@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassicCraft 安卓版 · 横屏启动器与联机指南</title>
+<meta name="description" content="查看 ClassicCraft 安卓版的发布进度、适用设备、触屏布局、Java、模组管理与跨端联机说明。">
+<meta name="theme-color" content="#131e21">
+<link rel="canonical" href="https://classiccraft.onrender.com/android.html">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docs android-doc">
+<header class="doc-header"><div class="shell"><a href="./" class="brand"><img src="assets/icon.svg" width="32" height="32" alt="">ClassicCraft</a><a class="back" href="./#download">下载中心 ↗</a></div></header>
+<main class="shell doc-shell">
+<aside><span class="eyebrow"><i class="spark"></i>安卓手机版</span>
+<nav aria-label="章节目录"><a href="#release">版本与进度</a><a href="#start">横屏启动</a><a href="#accounts">账号与下载源</a><a href="#mods">模组与 Java</a><a href="#play">跨端联机</a><a href="#save">存档和备份</a><a href="#source">开源与许可</a></nav>
+<a class="doc-lan" href="guide.html">切换到 Windows 指南 ↗</a>
+</aside>
+<article>
+<div class="android-heading">
+<div><h1>ClassicCraft 安卓版</h1><p>横握手机，回到你的世界。</p></div>
+</div>
+<div class="android-release" id="release">
+<strong>Android 0.4.0　·　适配测试中</strong>
+<p>APK 正在进行安装与启动验证，尚未开放下载。Windows 版 0.3.15 可继续使用。</p>
+<a href="./#download">查看 Windows 版下载</a>
+</div>
+<div class="mobile-progress" id="progress">
+<p class="android-date">2027 年 1 月 1 日　·　当前进度</p>
+<ul>
+<li>横屏首页、触屏按键、账号和资源中心已接入，正在进行整包验证。</li>
+<li>23 项本地诊断测试通过，包括 Java 选择、冲突识别和模组停用与恢复。</li>
+<li>已验证与 Windows 0.3.15 交换完整邀请和回执的格式。跨设备游戏连接仍在测试。</li>
+</ul>
+</div>
+<h2 id="start">横屏启动</h2>
+<p>面向 Android 8.0 及以上设备，优先推荐 64 位 ARM 手机。启动器和游戏均采用横屏，网页可用手机竖屏阅读。可用的游戏版本和光影效果取决于手机内存、显卡与驱动。</p>
+<ol>
+<li>打开启动器，阅读使用说明和隐私信息。首次使用会解压 Android 版 Java 8、17、21、25，请预留足够的空间。</li>
+<li>轻点左上角添加账号。进入「下载游戏」，先选 Minecraft 版本，再选需要的加载器和组件。</li>
+<li>在「实例管理」中选择刚安装的游戏。回到首页后轻点右下角启动，长按可选择渲染器。</li>
+<li>在「触屏按键」中调整按键布局。首次测试建议使用原版，成功进入后再逐步添加模组与光影。</li>
+</ol>
+<h2 id="accounts">账号与下载源</h2>
+<p>离线角色用于本地游戏。微软正版登录需要拥有 Java 版的账号和有访问权限的应用 Client ID。轻点顶部「接口」填写公共客户端 ID。请在微软页面完成授权。</p>
+<p>账号页提供 <a href="https://manual.littleskin.cn/yggdrasil/client">LittleSkin</a> 外置登录。联机前请确认服务器允许对应的验证方式。任何离线或外置登录都不能代替正版授权。</p>
+<p>Modrinth 无需密钥。使用 CurseForge 前请在「接口」中保存自己的 API Key。仅可下载作者允许分发且来源提供文件的资源。</p>
+<h2 id="mods">模组与 Java</h2>
+<p>从「资源中心」选择模组、整合包、资源包或光影。核对文件的游戏版本和加载器。下载前置时按实际实例选择，Forge、NeoForge 和 Quilt 不应强制安装 Fabric API。</p>
+<p>「智能 Java」结合游戏版本、模组声明和类文件版本给出建议。「崩溃诊断」在本机分析日志。遇到明确冲突，可以先备份世界，再停用其中一个模组，随后在「停用与恢复」中撤销。</p>
+<h2 id="play">手机和电脑如何联机</h2>
+<ol>
+<li>双方核对游戏、加载器和模组版本。房主在单人世界中选择「对局域网开放」，记下聊天栏端口。</li>
+<li>使用同一 Wi-Fi 时，好友可以直接连接房主的局域网地址和端口。</li>
+<li>跨网络时，在「多人联机」中用完整连接码配对。房主生成 <code>CCP1</code> 邀请，好友生成 <code>CCA1</code> 回执。房主粘贴回执后确认连接。</li>
+<li>连接成功后，好友在游戏的「多人游戏 → 直接连接」中粘贴自己设备上显示的本机地址。保持双方启动器运行。</li>
+</ol>
+<p>连接码包含网络地址，仅私发给可信好友。一次邀请对应一位好友，10 分钟内有效。部分网络会阻止 UDP 直连。陶瓦联机使用另一套连接码。<a href="multiplayer.html">查看 Windows 联机图解</a></p>
+<h2 id="save">存档和备份</h2>
+<p>请在退出世界后，点首页的文件夹图标，选择「导出存档备份」并将 ZIP 保存到应用目录以外。卸载应用或清除数据前，先确认备份能够打开。</p>
+<h2 id="source">开源与许可</h2>
+<p>ClassicCraft 安卓版基于 <a href="https://github.com/FCL-Team/FoldCraftLauncher/tree/1.3.5.6">Fold Craft Launcher 1.3.5.6</a> 修改，按 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a> 分发。安卓对应源码、构建说明和校验值将与 APK 一同发布。感谢 HMCL、PojavLauncher、Boat、WebRTC 及相关项目贡献者。</p>
+<p>ClassicCraft 是独立第三方启动器。安装包不含 Minecraft 游戏本体，与 Mojang、Microsoft 或 FCL 团队无隶属关系。</p>
+</article>
+</main></body></html>

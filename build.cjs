@@ -12,7 +12,7 @@ if(!version||!/^[0-9a-f]{64}$/.test(sha))throw Error('Invalid release metadata')
 const link='https://github.com/Tissi33348/classiccraft/releases/download/v'+version+'/'+exe;
 fs.mkdirSync(path.join(out,'downloads'),{recursive:true});
 const copy=(name)=>fs.cpSync(path.join(base,name),path.join(out,name),{recursive:true});
-for(const name of ['index.html','guide.html','multiplayer.html','style.css','app.js','assets','robots.txt','sitemap.xml','downloads/SHA256SUMS.txt','downloads/ClassicCraft-'+version+'-guide.md','downloads/联机手册.md'])copy(name);
+for(const name of ['index.html','guide.html','multiplayer.html','android.html','style.css','app.js','assets','robots.txt','sitemap.xml','downloads/SHA256SUMS.txt','downloads/ClassicCraft-'+version+'-guide.md','downloads/联机手册.md'])copy(name);
 for(const name of fs.readdirSync(base))if(/^[a-f0-9]{32}\.txt$/.test(name))copy(name);
 // Changes to critical assets must get fresh URLs even on a previously cached page.
 const fingerprint=new Map();
@@ -25,7 +25,7 @@ for(const name of ['app.js','style.css','assets/dusk-sm.webp']){
 }
 const sitemap=fs.readFileSync(path.join(out,'sitemap.xml'),'utf8');
 const pageDates=new Map(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g),m=>[m[1],m[2]]));
-for(const page of ['index.html','guide.html','multiplayer.html']){
+for(const page of ['index.html','guide.html','multiplayer.html','android.html']){
   const file=path.join(out,page);
   let html=fs.readFileSync(file,'utf8');
   for(const [name,versioned] of fingerprint)html=html.replaceAll(name,versioned);
@@ -68,7 +68,7 @@ if(product.softwareVersion!==version||product.fileSize!==bytes.length+' bytes'||
   throw Error('Download links, version, size, or checksum no longer match the release. Check index.html and app.js.');
 }
 console.log(exe,bytes.length,'bytes, SHA-256 verified.');
-for(const [slug,part] of Object.entries({'download':'#download',downloads:'#download',classiccraft:'',launcher:'',guide:'guide.html',help:'#help',updates:'#updates','classiccraft启动器':'','ClassicCraft启动器':'','classiccraft 启动器':'','ClassicCraft 启动器':'','classiccraft-启动器':'','classiccraft-launcher':'','下载':'#download'})){
+for(const [slug,part] of Object.entries({android:'android.html','download':'#download',downloads:'#download',classiccraft:'',launcher:'',guide:'guide.html',help:'#help',updates:'#updates','classiccraft启动器':'','ClassicCraft启动器':'','classiccraft 启动器':'','ClassicCraft 启动器':'','classiccraft-启动器':'','classiccraft-launcher':'','下载':'#download'})){
   const folder=path.join(out,slug);
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://classiccraft.onrender.com/'+part.split('#')[0]+'"><meta http-equiv="refresh" content="0;url=../'+part+'"><title>ClassicCraft 启动器</title><a href="../'+part+'">前往 ClassicCraft 启动器网站</a></html>');
